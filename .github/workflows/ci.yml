@@ -11,8 +11,8 @@ permissions:
 
 jobs:
   build:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, Linux, X64, twc]
+    # Репо публичный: минуты GitHub бесплатны, а наши раннеры публичным репо закрыты (чужой PR = чужой код на нашей машине).
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
